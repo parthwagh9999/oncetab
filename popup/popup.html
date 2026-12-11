@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><title>OnceTab</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <div class="brand-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <div><h1>OnceTab</h1><span class="sub">Duplicate Tab Eliminator</span></div>
+      </div>
+      <label class="switch" title="Auto-Guard"><input type="checkbox" id="autoToggle"><span class="slider"></span></label>
+    </header>
+
+    <section class="card col" style="text-align:center">
+      <div id="statusText" style="font-weight:700;font-size:14px">Checking open tabs...</div>
+      <div class="row">
+        <button class="btn btn-primary" id="sweepBtn" style="flex:1">Sweep Duplicates</button>
+        <button class="btn" id="pauseBtn">Allow 15m</button>
+      </div>
+      <div class="row" style="justify-content:center;gap:6px">
+        <span class="pill accent tabular" id="totalCleaned">0 prevented lifetime</span>
+        <button class="btn btn-ghost btn-xs" id="resetCountBtn" title="Reset prevented counter">Reset</button>
+      </div>
+    </section>
+
+    <section class="card col hidden" id="dupesCard">
+      <div class="row">
+        <span class="section-label" style="margin:0">Live Duplicate Tabs</span>
+        <span class="pill tabular" id="dupesCountBadge">0</span>
+      </div>
+      <div class="list" id="dupesList"></div>
+    </section>
+
+    <section class="card col">
+      <span class="section-label">Match Rule &amp; Policies</span>
+      <div class="segmented" id="modeGroup">
+        <button class="seg-btn" data-mode="exact">Exact</button>
+        <button class="seg-btn" data-mode="ignore_hash">No #Hash</button>
+        <button class="seg-btn" data-mode="ignore_query">No ?Query</button>
+        <button class="seg-btn" data-mode="domain">Domain</button>
+      </div>
+      <div class="segmented" id="scopeGroup">
+        <button class="seg-btn" data-scope="all">All Windows</button>
+        <button class="seg-btn" data-scope="window">Current Window</button>
+      </div>
+      <div class="segmented" id="keepGroup">
+        <button class="seg-btn" data-keep="older">Keep Older</button>
+        <button class="seg-btn" data-keep="newer">Keep Newer</button>
+        <button class="seg-btn" data-keep="active">Keep Active</button>
+      </div>
+      <div class="row" style="font-size:12px">
+        <span>Strip tracking params (utm, fbclid)</span>
+        <label class="switch"><input type="checkbox" id="stripToggle"><span class="slider"></span></label>
+      </div>
+    </section>
+
+    <section class="card col">
+      <div class="row">
+        <span class="section-label" style="margin:0">Whitelist (Allow Multiples)</span>
+        <div class="row" style="gap:4px">
+          <button class="btn btn-xs" id="addWhiteBtn">+ This Site</button>
+          <button class="btn btn-ghost btn-xs" id="clearWhiteBtn">Clear</button>
+        </div>
+      </div>
+      <div class="row">
+        <input class="input" id="whiteInp" placeholder="Allow domain (e.g., docs.google.com)" style="padding:6px 10px;font-size:12px">
+        <button class="btn" id="addWhiteDomBtn" style="padding:6px 10px;font-size:11.5px">Add</button>
+      </div>
+      <div class="row-wrap" id="whiteList"></div>
+    </section>
+
+    <section class="card col">
+      <div class="row">
+        <span class="section-label" style="margin:0">Singleton Apps (1 Tab)</span>
+        <div class="row" style="gap:4px;flex-shrink:0">
+          <button class="btn btn-xs" id="addSingleBtn" style="white-space:nowrap">+ This App</button>
+          <button class="btn btn-ghost btn-xs" id="clearSingleBtn" style="white-space:nowrap">Clear</button>
+        </div>
+      </div>
+      <div class="row">
+        <input class="input" id="singleInp" placeholder="Singleton domain (e.g., notion.so)" style="padding:6px 10px;font-size:12px">
+        <button class="btn" id="addSingleDomBtn" style="padding:6px 10px;font-size:11.5px">Add</button>
+      </div>
+      <div class="row-wrap" id="singleList"></div>
+    </section>
+
+    <footer class="footer">
+      <button class="btn btn-ghost btn-xs" id="resetCfgBtn">Reset Defaults</button>
+      <div class="row" style="gap:4px">
+        <span>Alt+Shift+D</span>
+        <button class="btn btn-ghost btn-xs" id="themeBtn">Theme</button>
+      </div>
+    </footer>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="popup.js"></script>
+</body>
+</html>

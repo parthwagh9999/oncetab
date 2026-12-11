@@ -1,0 +1,34 @@
+{
+  "manifest_version": 3,
+  "name": "OnceTab \u2014 Duplicate Tab Eliminator",
+  "version": "1.0.0",
+  "description": "Silently prevents duplicate tabs and teleports you to the existing tab with 1-click undo.",
+  "permissions": [
+    "tabs",
+    "storage",
+    "scripting"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "OnceTab"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "commands": {
+    "sweep-duplicates": {
+      "suggested_key": {
+        "default": "Alt+Shift+D"
+      },
+      "description": "Sweep all duplicate tabs"
+    }
+  }
+}
