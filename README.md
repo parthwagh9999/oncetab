@@ -6,6 +6,16 @@
 
 ![OnceTab Preview](docs/preview.png)
 
+## What It Can Do (Screenshots)
+
+| 1. Duplicate Radar | 2. Match Modes & Whitelist |
+| :---: | :---: |
+| ![1. Duplicate Radar](docs/01-overview.png)<br>_Shows open tabs count and auto-deduplication toggle._ | ![2. Match Modes & Whitelist](docs/02-action.png)<br>_Exact vs Ignore Hash matching with excluded domain rules._ |
+
+| 3. Sweep Completed | 4. Dark Theme & Counters |
+| :---: | :---: |
+| ![3. Sweep Completed](docs/03-controls.png)<br>_Dedupes matching tabs safely preserving active & pinned tabs._ | ![4. Dark Theme & Counters](docs/04-result.png)<br>_Dark UI with tracker-param strip toggle and reset controls._ |
+
 ## Overview
 Silently prevents duplicate tabs and teleports you to the existing tab with 1-click undo. Built using `Toolbar Action Popup, Background Service Worker` with `chrome.storage.local` persistence and zero external dependencies.
 
@@ -60,6 +70,10 @@ background.js
 manifest.json
 docs/
   preview.png
+  01-overview.png
+  02-action.png
+  03-controls.png
+  04-result.png
 icons/
   icon128.png
   icon16.png
